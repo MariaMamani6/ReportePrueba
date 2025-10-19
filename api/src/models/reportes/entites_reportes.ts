@@ -5,6 +5,7 @@ import { ReportesPeriodoDescripcionModel } from "../../modules/reportes/reportes
 import { ReportesModel } from "../../modules/reportes/reportes/infraestructure/model/reportes.models";
 import { ReportesTipoEncargadoModel } from "../../modules/reportes/reportes_tipo_encargado/infraestructure/model/reportes-tipo-encargado.models";
 import { ReportesMesPlantadorModel } from "../../modules/reportes/reportes-mes-plantador/infraestructure/model/reportes-mes-plantador.models";
+import { ReportesEventosModel } from "../../modules/reportes/reportes-eventos/infrastructure/model/reportes-eventos.models";
 
 export const entitiesReportes = [
     ReportesModel,
@@ -14,4 +15,5 @@ export const entitiesReportes = [
     ReportesEstadoModel,
     ReportesTipoEncargadoModel,
     ReportesMesPlantadorModel,
+    ReportesEventosModel,
 ]

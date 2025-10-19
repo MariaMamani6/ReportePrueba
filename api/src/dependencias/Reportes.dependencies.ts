@@ -38,6 +38,12 @@ import { ReportesMesPlantadorService } from "../modules/reportes/reportes-mes-pl
 import { ReportesMesPlantadorController } from "../modules/reportes/reportes-mes-plantador/presentation/controllers/ReportesMesPlantador.controller";
 import { ReportesMesPlantadorRepository } from "../modules/reportes/reportes-mes-plantador/infraestructure/repositories/ReportesMesPlantador.repository";
 
+import { IReportesEventosRepository } from "../modules/reportes/reportes-eventos/domain/repositories/IReportesEventos.repository";
+import { ReportesEventosService } from "../modules/reportes/reportes-eventos/application/services/ReportesEventos.service";
+import { ReportesEventosController } from "../modules/reportes/reportes-eventos/presentation/controllers/ReportesEventos.controller";
+import { ReportesEventosRepository } from "../modules/reportes/reportes-eventos/infrastructure/repositories/ReportesEventos.repository";
+
+
 export const registerReportesDependencies = () => {
     container.registerInstance(DataSource, AppDataSource);
 
@@ -76,4 +82,9 @@ export const registerReportesDependencies = () => {
     container.register(ReportesMesPlantadorService, { useClass: ReportesMesPlantadorService });
     container.register(ReportesMesPlantadorController, { useClass: ReportesMesPlantadorController });
 
+
+    // REPORTES EVENTOS
+    container.register<IReportesEventosRepository>("IReportesEventosRepository", { useClass: ReportesEventosRepository });
+    container.register(ReportesEventosService, { useClass: ReportesEventosService });
+    container.register(ReportesEventosController, { useClass: ReportesEventosController });
 }

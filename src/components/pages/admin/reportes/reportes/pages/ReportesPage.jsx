@@ -104,7 +104,9 @@ const ReportesPage = () => {
 
     if (tipoReporteId === 6) {
       navigate(`/secretario/reportes-plantador/update/${id}`);
-    } else if (tipoReporteId === 2) {
+    } else if (tipoReporteId === 10) {  
+      navigate(`/secretario/reportes-eventos/update/${id}`); 
+    } else if (tipoReporteId === 2) {  
       navigate(`/secretario/reportes-escuela-biblica/update/${id}`);
     } else if (tipoReporteId === 5) {
       navigate(`/secretario/reportes-ministerio-familia/update/${id}`);

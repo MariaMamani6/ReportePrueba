@@ -5,6 +5,7 @@ import { ReportesPeriodoDescripcionDto } from "./reportes-periodo-descripcion.dt
 import { ReportesEstadoDto } from "./reportes-estado.dto";
 import { IglesiaDto } from "./iglesia.dto";
 import { ReportesMesPlantadorDto } from "../../../reportes-mes-plantador/application/dto/ReportesMesPlantador.dto";
+import { ReportesEventosDto } from "../../../reportes-eventos/application/dto/ReportesEventos.dto";
 
 export class ReportesDto {
     @IsOptional()
@@ -61,6 +62,12 @@ export class ReportesDto {
     @ValidateNested()
     @Type(() => ReportesMesPlantadorDto)
     reportesMesPlantador?: ReportesMesPlantadorDto;
+
+    @IsOptional()
+    @IsObject({ message: 'El campo "reporte eventos" debe ser un objeto válido.' })
+    @ValidateNested()
+    @Type(() => ReportesEventosDto)
+    reportesEventos?: ReportesEventosDto;
 
     @IsNotEmpty({ message: 'El campo "iglesia" es obligatorio.' })
     @IsObject({ message: 'El campo "iglesia" debe ser un objeto válido.' })

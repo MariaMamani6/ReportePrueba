@@ -193,6 +193,23 @@ export class ReportesController extends BaseController {
                 result,
                 userId
             );
+
+
+            const serializedResult = {
+            id: result.id,
+            year: result.year,
+            nombres: result.nombres,
+            apellidos: result.apellidos,
+            telefono: result.telefono,
+            email: result.email,
+            direccion: result.direccion,
+            data: result.data,
+            reportesTipo: result.reportesTipo ? { id: result.reportesTipo.id } : null,
+            reportesPeriodoDescripcion: result.reportesPeriodoDescripcion ? { id: result.reportesPeriodoDescripcion.id } : null,
+            reportesEstado: result.reportesEstado ? { id: result.reportesEstado.id } : null,
+            iglesia: result.iglesia ? { id: result.iglesia.id } : null,
+        };
+
             return this.handleSuccess(result, !dto.id ? 201 : 200);
         } catch (error) {
             if (error instanceof ConflictError) {

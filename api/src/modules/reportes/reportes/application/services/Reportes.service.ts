@@ -9,6 +9,8 @@ import { ConflictError, NotFoundError } from "../../../../../errors/custom.error
 import { ReportesModel } from "../../infraestructure/model/reportes.models";
 import { AppDataSource } from "../../../../../db";
 import { ReportesMesPlantadorModel } from "../../../reportes-mes-plantador/infraestructure/model/reportes-mes-plantador.models";
+import { ReportesEventosModel } from '../../../reportes-eventos/infrastructure/model/reportes-eventos.models';
+
 @injectable()
 export class ReportesService {
     constructor(
@@ -45,6 +47,7 @@ export class ReportesService {
 
         const dynamicTypeMap: Record<number, any> = {
             6: ReportesMesPlantadorModel,
+            10: ReportesEventosModel,
         };
 
         const modelClass = dynamicTypeMap[dto.reportesTipo?.id];
@@ -77,6 +80,7 @@ export class ReportesService {
         > = {
             6: { model: ReportesMesPlantadorModel, dtoKey: "reportesMesPlantador" },
             // otros tipos: 7: { model: OtroModelo, dtoKey: 'otroDto' }, etc.
+            10: { model: ReportesEventosModel, dtoKey: "reportesEventos" },
         };
 
         const dynamicConfig = dynamicTypeMap[dto.reportesTipo?.id];
@@ -114,6 +118,7 @@ export class ReportesService {
 
         const typeRepoMap: Record<number, any> = {
             6: ReportesMesPlantadorModel,
+            10: ReportesEventosModel,
         };
 
         const repoModel = entity.reportesTipo?.id ? typeRepoMap[entity.reportesTipo.id] : null;
